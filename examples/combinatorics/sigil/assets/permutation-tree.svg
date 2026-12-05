@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="790" role="group" aria-label="Interactive permutations and combinations" data-combinatorics-demo="">
+  <style>
+    .sigil-svg:has(> svg[data-combinatorics-demo]) { display: block; width: 100%; }
+    [data-combinatorics-demo] { display: block; width: 100%; height: 790px; }
+    .comb-controls, .comb-chart, .comb-footer { box-sizing: border-box; font: 14px/1.5 system-ui, sans-serif; color: var(--text, #282725); }
+    .comb-controls { height: 100%; padding: 18px; border: 1px solid var(--border, #d8d1c5); border-radius: 12px; background: var(--surface, #eeeae2); }
+    .comb-controls h3 { font-size: 17px; margin: 0 0 12px; letter-spacing: 0; }
+    .comb-row { display: flex; gap: 18px; margin: 10px 0; }
+    .comb-field { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .comb-field label { display: flex; justify-content: space-between; gap: 8px; }
+    .comb-field input { width: 100%; margin: 5px 0; accent-color: var(--accent, #25645f); }
+    .comb-field output { font-weight: 700; color: var(--accent, #25645f); }
+    .comb-field select { min-width: 0; width: 100%; border: 1px solid var(--border, #d8d1c5); border-radius: 5px; padding: 6px; background: var(--background, #faf8f3); color: inherit; font: inherit; }
+    .comb-summary { font-size: 16px; font-weight: 650; margin-top: 10px; }
+    .comb-status { color: var(--muted, #69655d); font-size: 12px; margin: 4px 0 0; }
+    .comb-chart { height: 100%; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border, #d8d1c5); border-radius: 10px; background: var(--background, #faf8f3); }
+    .comb-chart svg { display: block; max-width: none; }
+    .comb-footer { padding: 8px 2px; font-size: 13px; }
+    .comb-footer p { margin: 4px 0; }
+    .comb-edge { fill: none; stroke: var(--muted, #69655d); stroke-width: 1.25; opacity: .5; }
+    .comb-node rect { fill: var(--surface, #eeeae2); stroke: var(--border, #d8d1c5); stroke-width: 1.4; }
+    .comb-node[data-terminal="true"] rect { stroke: var(--accent, #25645f); stroke-width: 2.4; }
+    .comb-node text { fill: var(--text, #282725); text-anchor: middle; font: 12px system-ui, sans-serif; }
+    .comb-node .comb-ways { fill: var(--muted, #69655d); font-size: 10px; }
+  </style>
+  <foreignObject x="0" y="0" width="100%" height="262">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="comb-controls">
+      <h3>Build the possibilities</h3>
+      <div class="comb-row">
+        <div class="comb-field">
+          <label for="comb-n">Elements n <output data-output="n" for="comb-n">3</output></label>
+          <input id="comb-n" data-control="n" type="range" min="2" max="5" value="3" step="1" />
+        </div>
+        <div class="comb-field">
+          <label for="comb-k">Choices k <output data-output="k" for="comb-k">2</output></label>
+          <input id="comb-k" data-control="k" type="range" min="0" max="3" value="2" step="1" />
+        </div>
+      </div>
+      <div class="comb-row">
+        <div class="comb-field">
+          <label for="comb-counting">Counting</label>
+          <select id="comb-counting" data-control="counting">
+            <option value="permutations">Permutations</option>
+            <option value="combinations">Combinations</option>
+          </select>
+        </div>
+        <div class="comb-field">
+          <label for="comb-view">Graph</label>
+          <select id="comb-view" data-control="view">
+            <option value="tree">Prefix tree</option>
+            <option value="dag">State DAG</option>
+          </select>
+        </div>
+      </div>
+      <div class="comb-summary" data-output="count" aria-live="polite">P(3, 2) = 6</div>
+      <p class="comb-status" data-output="status" role="status">Waiting for JavaScript. Open the generated HTML in a browser; some file previews disable scripts.</p>
+    </div>
+  </foreignObject>
+  <foreignObject x="0" y="276" width="100%" height="402">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="comb-chart" tabindex="0" aria-label="Scrollable possibility graph">
+      <svg xmlns="http://www.w3.org/2000/svg" data-output="graph" width="560" height="300" role="img" aria-label="Possibility graph awaiting initialization">
+        <text x="24" y="42" fill="#69655d" font-family="system-ui, sans-serif" font-size="14">Move a slider after opening this HTML in a browser.</text>
+      </svg>
+    </div>
+  </foreignObject>
+  <foreignObject x="0" y="690" width="100%" height="96">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="comb-footer">
+      <p data-output="explanation">The prefix tree keeps every ordering separate.</p>
+      <p data-output="metrics">Initial state: 10 nodes · 9 edges · 6 terminal nodes.</p>
+      <p>Outlined nodes are terminal states. Scroll the diagram when it grows.</p>
+    </div>
+  </foreignObject>
+  <script><![CDATA[
+(() => {
+  'use strict';
+
+  // Pure model kept here so this SVG also works as an independent document.
+  // MODEL-BEGIN
+  function buildPossibilityGraph(n, k, counting = 'permutations', view = 'tree') {
+    if (!Number.isInteger(n) || n < 2 || n > 5 || !Number.isInteger(k) || k < 0 || k > n) throw new Error('Expected 2 <= n <= 5 and 0 <= k <= n');
+    if (!['permutations', 'combinations'].includes(counting) || !['tree', 'dag'].includes(view)) throw new Error('Unknown graph mode');
+    const letters = 'ABCDE'.slice(0, n);
+    const nodes = [], edges = [], byKey = new Map();
+    function visit(sequence, mask) {
+      const depth = sequence.length;
+      const key = view === 'dag' ? String(mask) : sequence.join('');
+      if (byKey.has(key)) return byKey.get(key);
+      const label = view === 'dag' ? [...letters].filter((_, i) => mask & (1 << i)).join('') : sequence.map(i => letters[i]).join('');
+      const node = { id: nodes.length, key, label: label || '∅', depth, mask, ways: 0, terminal: depth === k, children: [] };
+      nodes.push(node); byKey.set(key, node);
+      if (!node.terminal) {
+        const start = counting === 'combinations' && depth ? sequence[depth - 1] + 1 : 0;
+        for (let i = start; i < n; i++) {
+          if (mask & (1 << i)) continue;
+          if (counting === 'combinations' && n - i - 1 < k - depth - 1) continue;
+          const child = visit([...sequence, i], mask | (1 << i));
+          node.children.push(child.id);
+          edges.push({ from: node.id, to: child.id, choice: letters[i] });
+        }
+      }
+      return node;
+    }
+    const root = visit([], 0); root.ways = 1;
+    for (let depth = 0; depth < k; depth++) {
+      for (const node of nodes.filter(item => item.depth === depth)) {
+        for (const id of node.children) nodes[id].ways += node.ways;
+      }
+    }
+    const terminals = nodes.filter(node => node.terminal);
+    return { n, k, counting, view, nodes, edges, root: root.id, paths: terminals.reduce((sum, node) => sum + node.ways, 0), terminalCount: terminals.length };
+  }
+  // MODEL-END
+
+  const host = document.currentScript?.ownerSVGElement ?? document.querySelector('svg[data-combinatorics-demo]');
+  const control = name => host.querySelector('[data-control="' + name + '"]');
+  const output = name => host.querySelector('[data-output="' + name + '"]');
+  const graph = output('graph');
+  const NS = 'http://www.w3.org/2000/svg';
+  function element(tag, attributes, text) {
+    const node = document.createElementNS(NS, tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function draw(model) {
+    const { nodes, edges, view, k } = model;
+    const positions = new Map();
+    let width;
+    if (view === 'tree') {
+      let leaf = 0;
+      function place(id) {
+        const node = nodes[id];
+        const x = node.children.length ? node.children.map(place).reduce((a, b) => a + b, 0) / node.children.length : 42 + leaf++ * 72;
+        positions.set(id, { x, y: 42 + node.depth * 94 });
+        return x;
+      }
+      place(model.root);
+      width = Math.max(320, leaf * 72 + 12);
+    } else {
+      const layers = Array.from({ length: k + 1 }, (_, depth) => nodes.filter(node => node.depth === depth));
+      width = Math.max(320, ...layers.map(layer => layer.length * 88 + 12));
+      for (const layer of layers) layer.forEach((node, i) => positions.set(node.id, { x: width * (i + .5) / layer.length, y: 42 + node.depth * 94 }));
+    }
+    const height = Math.max(160, (k + 1) * 94);
+    graph.setAttribute('width', width);
+    graph.setAttribute('height', height);
+    graph.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    graph.setAttribute('aria-label', model.paths + ' paths through a ' + view + ' with ' + nodes.length + ' nodes');
+    graph.replaceChildren();
+    for (const edge of edges) {
+      const from = positions.get(edge.from), to = positions.get(edge.to);
+      const middle = (from.y + to.y) / 2;
+      graph.append(element('path', { class: 'comb-edge', d: 'M' + from.x + ' ' + (from.y + 17) + ' C' + from.x + ' ' + middle + ',' + to.x + ' ' + middle + ',' + to.x + ' ' + (to.y - 17) }));
+    }
+    for (const node of nodes) {
+      const point = positions.get(node.id);
+      const group = element('g', { class: 'comb-node', 'data-node': node.id, 'data-terminal': node.terminal, transform: 'translate(' + point.x + ',' + point.y + ')' });
+      group.append(element('title', {}, node.label + ': ' + node.ways + ' path' + (node.ways === 1 ? '' : 's') + ' from the root'));
+      group.append(element('rect', { x: -29, y: -17, width: 58, height: 34, rx: 8 }));
+      group.append(element('text', { y: 4 }, node.label));
+      if (view === 'dag' && node.ways > 1) group.append(element('text', { class: 'comb-ways', y: 34 }, '×' + node.ways + ' paths'));
+      graph.append(group);
+    }
+  }
+  function update() {
+    const n = Number(control('n').value);
+    control('k').max = String(n);
+    control('k').value = String(Math.min(n, Number(control('k').value)));
+    const k = Number(control('k').value), counting = control('counting').value, view = control('view').value;
+    const model = buildPossibilityGraph(n, k, counting, view);
+    output('n').textContent = String(n); output('k').textContent = String(k);
+    output('count').textContent = (counting === 'permutations' ? 'P' : 'C') + '(' + n + ', ' + k + ') = ' + model.paths;
+    output('status').textContent = 'Interactivity active · updates while you move the sliders';
+    output('metrics').textContent = model.nodes.length + ' nodes · ' + model.edges.length + ' edges · ' + model.terminalCount + ' terminal states';
+    output('explanation').textContent = counting === 'combinations'
+      ? 'Increasing choices count each set once: AB and BA are the same combination.'
+      : view === 'dag'
+        ? 'Orderings AB and BA reach the same state {A,B}. Count paths, not terminal nodes, to count permutations.'
+        : 'Every prefix keeps its ordering: AB and BA are different leaves.';
+    host.setAttribute('data-path-count', String(model.paths));
+    host.setAttribute('data-node-count', String(model.nodes.length));
+    host.setAttribute('data-graph-view', view);
+    draw(model);
+  }
+  for (const name of ['n', 'k']) control(name).addEventListener('input', update);
+  for (const name of ['counting', 'view']) control(name).addEventListener('change', update);
+  update();
+})();
+]]></script>
+</svg>

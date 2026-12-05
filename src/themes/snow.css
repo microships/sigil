@@ -1,0 +1,10 @@
+:root[data-sigil-theme="snow"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f0f3f7;
+  --text: #172332;
+  --muted: #58687a;
+  --accent: #245cbd;
+  --border: #d9e1ea;
+  --code: #774091;
+}

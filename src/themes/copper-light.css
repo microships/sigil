@@ -1,0 +1,10 @@
+:root[data-sigil-theme="copper-light"] {
+  color-scheme: light;
+  --background: #f6f2ec;
+  --surface: #fffcf7;
+  --text: #211b17;
+  --muted: #64564d;
+  --accent: #8b4728;
+  --border: #d8c9bb;
+  --code: #71361d;
+}

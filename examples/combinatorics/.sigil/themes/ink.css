@@ -1,0 +1,10 @@
+:root[data-sigil-theme="ink"] {
+  color-scheme: dark;
+  --background: #17191c;
+  --surface: #22262c;
+  --text: #e5e7eb;
+  --muted: #a0a8b4;
+  --accent: #8bd5c5;
+  --border: #3b424c;
+  --code: #d8b4e2;
+}

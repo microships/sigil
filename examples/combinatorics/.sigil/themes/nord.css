@@ -1,0 +1,10 @@
+:root[data-sigil-theme="nord"] {
+  color-scheme: dark;
+  --background: #2e3440;
+  --surface: #3b4252;
+  --text: #eceff4;
+  --muted: #d8dee9;
+  --accent: #88c0d0;
+  --border: #4c566a;
+  --code: #b48ead;
+}

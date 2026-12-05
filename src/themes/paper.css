@@ -1,0 +1,10 @@
+:root[data-sigil-theme="paper"] {
+  color-scheme: light;
+  --background: #faf8f3;
+  --surface: #eeeae2;
+  --text: #282725;
+  --muted: #69655d;
+  --accent: #25645f;
+  --border: #d8d1c5;
+  --code: #503a68;
+}

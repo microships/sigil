@@ -1,0 +1,24 @@
+version = 1
+project = "Permutations and combinations"
+
+[config]
+theme = "paper"
+margin = "0 auto"
+padding = "2rem"
+spacing = 1.65
+width = "76ch"
+
+[config.font]
+type = "Georgia, \"Times New Roman\", serif"
+size = "18px"
+file = ""
+
+[config.ui]
+theme-selector = false
+
+[config.pdf]
+size = "A4"
+margin = "18mm"
+
+[index]
+files = [ "intro.md" ]

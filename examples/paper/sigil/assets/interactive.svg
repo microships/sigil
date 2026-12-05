@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="190" viewBox="0 0 600 190" role="button" tabindex="0" aria-label="Move the particle" style="cursor:pointer"><rect width="600" height="190" rx="14" fill="#e9eee9"/><path d="M50 105 H550" stroke="#8b9d91" stroke-width="2"/><circle data-particle="" cx="170" cy="105" r="22" fill="#25645f"/><text data-label="" x="40" y="42" font-family="Georgia,serif" font-size="20" fill="#25645f">State A · initial position</text><text x="40" y="163" font-family="system-ui,sans-serif" font-size="13" fill="#53665b">CLICK OR TAP TO CHANGE STATE</text><script><![CDATA[
+(() => {
+  const svg = document.currentScript?.ownerSVGElement ?? document.querySelector('svg[aria-label="Move the particle"]');
+  const particle = svg.querySelector('[data-particle]');
+  const label = svg.querySelector('[data-label]');
+  let changed = false;
+  function toggle() {
+    changed = !changed;
+    particle.setAttribute('cx', changed ? '430' : '170');
+    label.textContent = changed ? 'State B · new position' : 'State A · initial position';
+  }
+  svg.addEventListener('click', toggle);
+  svg.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
+  });
+})();
+]]></script></svg>
