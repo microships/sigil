@@ -1,6 +1,6 @@
 # Working with Sigil
 
-This is the independent `microships/studio-sigil` repository. It provides the
+This is the independent `microships/sigil` repository. It provides the
 `@microships/sigil` Node package and `sigil` CLI. A paper using Sigil is a
 separate project; do not confuse this tool's source with that paper's sources.
 

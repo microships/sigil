@@ -24,9 +24,9 @@
     "playwright-core": "1.65.1",
     "smol-toml": "1.9.1"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/microships/studio-sigil.git" },
-  "homepage": "https://github.com/microships/studio-sigil#readme",
-  "bugs": { "url": "https://github.com/microships/studio-sigil/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/microships/sigil.git" },
+  "homepage": "https://github.com/microships/sigil#readme",
+  "bugs": { "url": "https://github.com/microships/sigil/issues" },
   "keywords": ["markdown", "html", "pdf", "latex", "svg", "cli", "publishing"],
   "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "license": "MIT"

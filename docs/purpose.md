@@ -10,10 +10,10 @@ print the HTML to a static PDF.
 
 ## What this repository owns
 
-This is the independent `microships/studio-sigil` repository. It owns the Node
+This is the independent `microships/sigil` repository. It owns the Node
 package `@microships/sigil`, the `sigil` CLI, its library API, bundled themes,
 examples and documentation. Sigil runs independently of Microships sites,
-publication catalogs, and other Studio tools.
+publication catalogs, and other SDK tools.
 
 The tool repository is separate from a paper project. Install Sigil once; use it
 in any paper directory containing `.sigil/config.toml` and `sigil/`.
